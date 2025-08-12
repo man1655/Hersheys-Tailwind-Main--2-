@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="images/HersheysLogo.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Hershey's</title>
+    <script>
+      function handleSubmit(event) { 
+        
+        
+        alert('Your data is submitted!');
+        
+    
+        setTimeout(function() {
+          window.location.href = "index.html";  
+        }, 1000);  
+      }
+    </script>
+  </head>
+  <body>
+    <div class="flex items-center justify-center min-h-screen" style="background: linear-gradient(to right, #3b0017, #9f0735, #3b0010);">
+      <div class="relative flex flex-col m-6 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0">
+        <!-- left side -->
+        <div class="flex flex-col justify-center p-8 md:p-14">
+          <span class="mb-3 text-4xl font-bold md:text-5xl">Welcome back</span>
+          <span class="font-light text-gray-400 mb-8">Welcome back! Please enter your details</span>
+          <form id="loginForm" onsubmit="handleSubmit(event)">
+            <div class="py-4">
+              <span class="mb-2 text-md">Email</span>
+              <input type="email" class="w-full p-2 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-500" name="email" id="email" placeholder="Enter your email" required />
+            </div>
+            <div class="py-4">
+              <span class="mb-2 text-md">Password</span>
+              <input type="password" name="pass" id="pass" class="w-full p-2 border border-gray-300 rounded-md placeholder:font-light placeholder:text-gray-500" placeholder="Enter your password" required />
+            </div>
+            <div class="flex justify-between w-full py-4">
+              <div class="mr-24">
+                <input type="checkbox" name="ch" id="ch" class="mr-2" />
+                <span class="text-md">Remember for 30 days</span>
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-black text-white p-2 rounded-lg mb-6 hover:bg-white hover:text-black hover:border hover:border-gray-300">
+              Sign in
+            </button>
+          </form>
+        </div>
+        <!-- right side -->
+        <div class="relative md:pb-20 md:mr-2.5">
+          <img src="Images/HersheysLogo.png" alt="Hershey's Logo" class="w-[400px] h-full hidden rounded-r-2xl md:block" />
+          <!-- text on image -->
+          <div class="absolute hidden bottom-10 right-6 p-6 bg-white bg-opacity-30 backdrop-blur-sm rounded drop-shadow-lg md:block">
+            <span class="text-black text-xl">"We've been using Untitled to kick-start every new project and can't imagine working without it."</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

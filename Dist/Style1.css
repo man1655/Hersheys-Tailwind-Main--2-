@@ -1,0 +1,277 @@
+@import url("https://fonts.googleapis.com/css2?family=Michroma&display=swap");
+
+body{
+    cursor:url("Images/icons8-mouse-cursor-32.png"),auto;
+
+}
+html, body {
+    overflow-x: hidden;
+}
+
+
+::selection{
+    background-color: coral;
+    color: chartreuse;
+}
+/* -------------------------------------------------------------------------------------------- */
+/* For Cursor */
+i{
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgb(233, 229, 3);
+    pointer-events: none;
+
+    animation: animate 2s linear forwards;
+}
+@keyframes animate
+{
+    0%{
+        opacity: 1;
+        transform: translate(0,0);
+    }
+    100%{
+        opacity: 0;
+        transform: translate(var(--x),var(--y));
+    }
+}
+#chocolateShape {
+    transition: fill 0.3s ease-in-out, transform 0.3s ease-in-out;
+    filter: drop-shadow(4px 4px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* Hover animation */
+#chocolatePreview:hover #chocolateShape {
+    transform: scale(1.1);
+}
+
+/* Fancy button effect */
+.fancy-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.fancy-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.4s ease;
+}
+
+.fancy-btn:hover::before {
+    left: 100%;
+}
+
+
+
+
+/* Preloader CSS */
+.loading-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+   
+}
+
+.name-container {
+    position: relative;
+}
+
+.logo-name {
+    color: #fff;
+    font-size: 30px;
+    letter-spacing: 12px;
+    text-transform: uppercase;
+    font-family: "Michroma", sans-serif;
+    margin-left: 20px;
+    position: relative;
+    font-weight: bolder;
+    animation: moveLogoName 3s ease-out forwards;
+}
+
+@keyframes moveLogoName {
+    0% {
+        top: 0px;  /* Start 150px above */
+        opacity: 0;   /* Start invisible */
+    }
+    100% {
+        top: -30px;      /* End at the normal position */
+        opacity: 1;   /* Become fully visible */
+    }
+}
+
+ 
+  .main-1 {
+    display: none;
+  }
+  
+
+
+   @keyframes moveLeftToRight {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(0%);
+    }
+}
+
+.animate-move-right-to-left{
+    animation: moveLeftToRight 10s linear infinite;
+} 
+
+
+@keyframes moveLeftToLeft {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.animate-move-left-to-right {
+    animation: moveLeftToLeft 10s linear infinite;
+} 
+
+
+.cartTab {
+    width: 400px;
+    background-color: #353432;
+    color: #eee;
+    position: fixed;
+    top: 0;
+    right: -400px;
+    bottom: 0;
+    display: grid;
+    grid-template-rows: 70px 1fr 70px;
+    transition: .5s;
+    z-index: 50;
+    padding-right: 10px;
+    padding-left: 20px;
+}
+
+body.showCart .cartTab {
+    right: 0;
+}
+
+body.showCart .container {
+    transform: translateX(-250px);
+}
+
+.cartTab h1 {
+    padding: 20px;
+    margin: 0;
+    font-weight: 300;
+}
+
+.cartTab .btn {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.cartTab button {
+    background-color: #E8BC0E;
+    height: 50px;
+    border: none;
+    font-family: Poppins;
+    font-weight: 500;
+    cursor: pointer; 
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+.cartTab .close {
+    background-color: #eee;
+    color: #0f2027;
+}
+
+.listCart .item img {
+    width: 100%;
+}
+
+.listCart .item {
+    display: grid;
+    grid-template-columns: 70px 150px 50px 1fr 1fr;
+    gap: 10px;
+    text-align: center;
+    align-items: center;
+}
+
+.listCart .quantity span {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    background-color: #eee;
+    border-radius: 50%;
+    color: #555;
+    cursor: pointer;
+}
+
+.listCart .quantity span:nth-child(2) {
+    background-color: transparent;
+    color: #eee;
+    cursor: auto;
+}
+
+.listCart .item:nth-child(even) {
+    background-color: #eee1;
+}
+
+.listCart {
+    overflow: auto;
+}
+
+
+
+.total {
+    font-weight: bold;
+    padding: 10px;
+    text-align: center;
+}
+
+@media only screen and (max-width: 992px) {
+    .listProduct {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* mobile */
+@media only screen and (max-width: 768px) {
+    .listProduct {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Modal styling */
+.modal {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #28a745;  /* Green background */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: none; /* Initially hidden */
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth fade and slide effect */
+    z-index: 1000;
+}
+
+.modal.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0); /* Slide into position */
+}

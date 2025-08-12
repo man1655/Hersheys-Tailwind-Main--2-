@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+.item.active .InactiveIcon {
+    @apply hidden;
+}
+
+.item .activeIcon {
+    @apply hidden;
+}
+
+.item.active .activeIcon {
+    @apply block;
+}
+
+.item:not(.active) .content {
+    @apply h-0 overflow-hidden py-0;
+}
+
+.item.active .content {
+    @apply h-auto py-6 px-6; /* Adjusted padding */
+}
+
+.header {
+    @apply py-7 px-6; 
+}
+
+.content {
+    @apply px-6 py-4; /* Added padding to the content for better readability */
+}
